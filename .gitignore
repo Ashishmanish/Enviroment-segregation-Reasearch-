@@ -1,0 +1,53 @@
+# ==========================================
+# Python & Virtual Environment
+# ==========================================
+env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+pip-log.txt
+
+# ==========================================
+# Jupyter Notebook & IDE Files
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# Datasets (Heavy Image Folders)
+# ==========================================
+dataset-original/
+ecosmart_split/
+*.zip
+*.tar.gz
+
+# ==========================================
+# Model Weights & Exports (Large Binaries)
+# ==========================================
+*.pth
+*.pt
+*.onnx
+*.onnx.data
+*.h5
+
+# ==========================================
+# Training Logs & Generated Results
+# ==========================================
+runs/
+wandb/
+
+# ==========================================
+# OS & Environment Secrets
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
