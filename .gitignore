@@ -51,3 +51,5 @@ wandb/
 Thumbs.db
 desktop.ini
 .env
+
+!ecosmart_results_v3/best_tarnet_v3.pth

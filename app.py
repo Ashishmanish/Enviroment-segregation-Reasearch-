@@ -112,7 +112,7 @@ class EcoSmartClassifier:
             raise FileNotFoundError(f"Weights not found at: {os.path.abspath(weights_path)}")
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model = TARNetV3(num_classes=len(CLASSES)).to(self.device)
-        self.model.load_state_dict(torch.load(weights_path, map_location=self.device))
+        self.model.load_state_dict(torch.load(weights_path, map_location=torch.device("cpu")))
         self.model.eval()
         self.mean = torch.tensor([0.485, 0.456, 0.406], device=self.device).view(1, 3, 1, 1)
         self.std = torch.tensor([0.229, 0.224, 0.225], device=self.device).view(1, 3, 1, 1)
@@ -222,4 +222,5 @@ async def predict(file: UploadFile = File(...)):
     return classifier.predict_from_bytes(image_bytes, use_tta=True)
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    port = int(os.environ.get("PORT", 10000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
